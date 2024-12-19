@@ -1,5 +1,5 @@
 import './App.css';
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Box, ThemeProvider, Typography, Container } from '@mui/material';
 import { UserProvider, useUser } from './context/UserContext';
 import theme from './styles/theme';
@@ -7,7 +7,23 @@ import Navbar from './components/navbar/Navbar';
 import Footer from './components/footer/Footer';
 import TaskReviewCard from './components/card/Card';
 
+import axios from "axios";
+
 function App() {
+  useEffect(() => {
+    // Napravimo GET zahtev
+    axios
+      .get("http://localhost:8080/api/task/get-new-task?email=matino@gmail.com") // API endpoint
+      .then((response) => {
+        // Uspešan odgovor
+        console.log("Data:", response.data);
+      })
+      .catch((error) => {
+        // Greška pri zahtevu
+        console.error("Error fetching data:", error);
+      });
+  }, []);
+
   return (
     <ThemeProvider theme={theme}>
       <Box
