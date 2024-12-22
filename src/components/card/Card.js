@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Box, Typography, styled, Card, CardMedia } from '@mui/material';
+import React, { useState, useEffect } from 'react';
+import { Box, Typography, styled, Card, CardMedia, CircularProgress } from '@mui/material';
 import CardHeader from '@mui/material/CardHeader';
 import CardContent from '@mui/material/CardContent';
 import CardActions from '@mui/material/CardActions';
@@ -7,6 +7,7 @@ import Collapse from '@mui/material/Collapse';
 import IconButton from '@mui/material/IconButton';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { MathJax, MathJaxContext } from 'better-react-mathjax';
+import apiClient from '../../context/apiClient';
 
 import TaskDifficultySelector from './TaskDifficultySelector';
 
@@ -36,37 +37,50 @@ const ExpandMore = styled((props) => {
 
 export default function TaskReviewCard() {
   const [expanded, setExpanded] = useState(false);
-
-  const latex = 'f(x) = 2 \\sin(Bx)';
+  const [task, setTask] = useState(null);
 
   const handleExpandClick = () => {
     setExpanded(!expanded);
   };
 
+  useEffect(() => {
+    const getTask = async () => {
+      const taskResponse = await apiClient.get("/task/get-by-id/1");
+      setTask(taskResponse.data);
+      console.log(taskResponse.data)
+    }
+
+    getTask();
+  }, [])
+
+  if (!task) {
+    return <CircularProgress />;
+  }
+
   return (
     <MathJaxContext>
       <Card sx={{ maxWidth: 550, bgcolor: 'backgroundWhite.main' }}>
         <CardHeader
-          title="Funkcije i nizovi"
-          subheader="Analizira graf trigonometrijskih
-        funkcija."
+          title={task.objective.subfield.field.fieldName}
+          subheader={task.objective.objectiveName}
         />
         <CardContent>
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             <MathJax dynamic>
-              {`Na slici je prikazan graf funkcije \\( ${latex} \\)`}
+              {task.taskText1}
             </MathJax>
           </Typography>
           <CardMedia
             sx={{ py: 2, }}
             component="img"
             height="320"
-            image="/myplot.png"
+            image={`http://localhost:8080/api/image/${task.imageName}`}
             alt="Plot"
+            loading='lazy'
           />
           <Typography variant="body2" sx={{ color: 'text.secondary' }}>
             <MathJax dynamic>
-              {`Odredite vrijednost parametra \\(B \\).`}
+              {task.taskText2}
             </MathJax>
           </Typography>
         </CardContent>
@@ -82,15 +96,13 @@ export default function TaskReviewCard() {
         </CardActions>
         <Collapse in={expanded} timeout="auto" unmountOnExit>
           <CardContent>
-            <Typography variant="body2" sx={{ marginBottom: 2 }}>
-              <MathJax>{`1. Primjećujemo da u \\(x = 2\\pi\\) funkcija poprima vrijednost \\(0\\).`}</MathJax>
-              <Box sx={{ height: '16px' }} />
-              <MathJax>{`2. Postavljamo jednađbu \\( 2sin(B2\\pi) = 0.\\)`}</MathJax>
-              <Box sx={{ height: '16px' }} />
-              <MathJax>{`3. Riješiti jednađbu ili ubaciti u kalkulator.`}</MathJax>
-              <Box sx={{ height: '16px' }} />
-              <MathJax>{`\\(=> B = \\frac{3}{2} \\)`}</MathJax>
-            </Typography>
+            <MathJax>{`1. Primjećujemo da u \\(x = 2\\pi\\) funkcija poprima vrijednost \\(0\\).`}</MathJax>
+            <Box sx={{ height: '16px' }} />
+            <MathJax>{`2. Postavljamo jednađbu \\( 2sin(B2\\pi) = 0.\\)`}</MathJax>
+            <Box sx={{ height: '16px' }} />
+            <MathJax>{`3. Riješiti jednađbu ili ubaciti u kalkulator.`}</MathJax>
+            <Box sx={{ height: '16px' }} />
+            <MathJax>{task.solution}</MathJax>
             <TaskDifficultySelector />
           </CardContent>
         </Collapse>

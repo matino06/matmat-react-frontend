@@ -31,6 +31,12 @@ const theme = createTheme({
         h2: {
             fontSize: '2.5rem',
         },
+        h3: {
+            fontSize: '2.1rem',
+        },
+        h4: {
+            fontSize: '1.7rem',
+        },
         body1: {
             fontSize: '1.5rem',
         },

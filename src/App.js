@@ -1,66 +1,34 @@
-import './App.css';
-import React, { useEffect } from 'react';
-import { Box, ThemeProvider, Typography, Container } from '@mui/material';
-import { UserProvider, useUser } from './context/UserContext';
+import React from 'react';
+import { ThemeProvider, Box } from '@mui/material';
 import theme from './styles/theme';
+import { UserProvider } from './context/UserContext';
 import Navbar from './components/navbar/Navbar';
 import Footer from './components/footer/Footer';
-import TaskReviewCard from './components/card/Card';
+import HomePage from './pages/HomePage';
+import TaskManagerPage from './pages/TaskManagerPage';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 
-import axios from "axios";
 
 function App() {
-  useEffect(() => {
-    // Napravimo GET zahtev
-    axios
-      .get("http://localhost:8080/api/task/get-new-task?email=matino@gmail.com") // API endpoint
-      .then((response) => {
-        // Uspešan odgovor
-        console.log("Data:", response.data);
-      })
-      .catch((error) => {
-        // Greška pri zahtevu
-        console.error("Error fetching data:", error);
-      });
-  }, []);
-
   return (
-    <ThemeProvider theme={theme}>
-      <Box
-        sx={{
-          display: 'flex',
-          flexDirection: 'column',
-          minHeight: '100vh',
-        }}>
+    <Router>
+      <ThemeProvider theme={theme}>
         <UserProvider>
-          <Navbar />
-          <Container sx={{
-            flex: 1,
+          <Box sx={{
             display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            py: 2,
+            flexDirection: 'column',
+            minHeight: '100vh',
           }}>
-            <Task />
-          </Container>
-          <Footer />
+            <Navbar />
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/upravljanje-zadatcima" element={<TaskManagerPage />} />
+            </Routes>
+            <Footer />
+          </Box>
         </UserProvider>
-      </Box>
-    </ThemeProvider>
-  );
-}
-
-function Task() {
-  const user = useUser();
-
-  return (
-    <Typography variant="h1">
-      {user ? (
-        <TaskReviewCard />
-      ) : (
-        <p>Please log in</p>
-      )}
-    </Typography>
+      </ThemeProvider>
+    </Router>
   );
 }
 
