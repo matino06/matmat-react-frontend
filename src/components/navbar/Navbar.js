@@ -22,6 +22,12 @@ const Navbar = () => {
                                 color="inherit">Upravljanje Zadatcima
                             </Button>
                         ) : null}
+                        {(user && user.email == "matino0546@gmail.com") ? (
+                            <Button component={Link}
+                                to="/pregled-zadataka"
+                                color="inherit">Pregled Zadataka
+                            </Button>
+                        ) : null}
                     </Box>
                     {/* Right-aligned button */}
                     <Button

@@ -156,7 +156,7 @@ function TaskForm() {
                 />
             )}
 
-            {/* Subfield of Study Select */}
+            {/* Learning Objective Select */}
             {subfieldOfStudy && (
                 <Dropdown
                     label="Learning Objective"

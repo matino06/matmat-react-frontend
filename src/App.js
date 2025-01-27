@@ -6,6 +6,7 @@ import Navbar from './components/navbar/Navbar';
 import Footer from './components/footer/Footer';
 import HomePage from './pages/HomePage';
 import TaskManagerPage from './pages/TaskManagerPage';
+import AllTasksPage from './pages/AllTasksPage';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 
 
@@ -23,6 +24,7 @@ function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/upravljanje-zadatcima" element={<TaskManagerPage />} />
+              <Route path="/pregled-zadataka" element={<AllTasksPage />} />
             </Routes>
             <Footer />
           </Box>

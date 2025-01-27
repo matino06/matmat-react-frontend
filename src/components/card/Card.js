@@ -7,7 +7,6 @@ import Collapse from '@mui/material/Collapse';
 import IconButton from '@mui/material/IconButton';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import { MathJax, MathJaxContext } from 'better-react-mathjax';
-import apiClient from '../../context/apiClient';
 
 import TaskDifficultySelector from './TaskDifficultySelector';
 
@@ -35,29 +34,14 @@ const ExpandMore = styled((props) => {
   ],
 }));
 
-export default function TaskReviewCard() {
+export default function TaskReviewCard({ task }) {
   const [expanded, setExpanded] = useState(true);
   const [blur, setBlur] = useState(true);
-  const [task, setTask] = useState(null);
-  const [explanationSteps, setExplanationSteps] = useState([]);
 
   const handleExpandClick = () => {
     setBlur(false);
     setExpanded(!expanded);
   };
-
-  useEffect(() => {
-    const getTask = async () => {
-      const taskResponse = await apiClient.get("/task/get-by-id/130");
-      setTask(taskResponse.data);
-      console.log(taskResponse.data)
-      setExplanationSteps(
-        taskResponse.data.explanationSteps.sort((a, b) => a.stepNumber - b.stepNumber
-        ));
-    }
-
-    getTask();
-  }, [])
 
   useEffect(() => {
     if (task) {
