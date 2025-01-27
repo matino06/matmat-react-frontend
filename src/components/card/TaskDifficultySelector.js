@@ -4,10 +4,10 @@ import { Radio, RadioGroup, FormControlLabel, FormControl, FormLabel, Button, To
 const TaskDifficultySelector = ({ onDifficultySelect, selectedDifficulty }) => {
     const difficultyLevels = [
         { label: 'Potpuni zaborav', value: 0, color: '#ff9800' },
-        { label: 'Netočan odgovor, ispravan je zapamćen', value: 1, color: '#ffc107' },
-        { label: 'Netočan odgovor, iako se ispravan činio lako pamtljivim', value: 2, color: '#ffeb3b' },
-        { label: 'Točan odgovor prisjećan s ozbiljnim poteškoćama', value: 3, color: '#cddc39' },
-        { label: 'Točan odgovor nakon oklijevanja', value: 4, color: '#8bc34a' },
+        { label: 'Netočan odgovor, rješenje shvaćeno', value: 1, color: '#ffc107' },
+        { label: 'Netočan odgovor, iako se rješenje čini lagan', value: 2, color: '#ffeb3b' },
+        { label: 'Točan odgovor s ozbiljnim poteškoćama', value: 3, color: '#cddc39' },
+        { label: 'Točan odgovor nakon malo razmišljanja', value: 4, color: '#8bc34a' },
         { label: 'Savršen odgovor', value: 5, color: '#399918' },
     ];
 

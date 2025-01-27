@@ -15,6 +15,8 @@ function TaskForm() {
     const [image, setImage] = useState(null);
     const [taskText2, setTaskText2] = useState('');
     const [solution, setSolution] = useState('');
+    const [explanationSteps, setExplanationSteps] = useState([]);
+    const [stepsImages, setStepsImages] = useState([])
 
     useEffect(() => {
         apiClient.get('/field-of-study')
@@ -62,17 +64,52 @@ function TaskForm() {
             return;
         }
 
+        const explanationStepsJSON = JSON.stringify(explanationSteps);
+
         // Form data object to send to API
         const formData = new FormData();
         formData.append('taskText1', taskText1);
         formData.append('image', image);
         formData.append('taskText2', taskText2);
         formData.append('solution', solution);
-        formData.append('learningObjectiveId', learningObjective.objectiveId)
+        formData.append('learningObjectiveId', learningObjective.objectiveId);
+        formData.append('explanationSteps', explanationStepsJSON);
+        stepsImages.forEach((file, index) => {
+            if (file) {
+                formData.append(`stepsImages`, file);
+            }
+        });
 
-        console.log('Form Submitted');
+        setTaskText1('');
+        setImage(null);
+        setTaskText2('');
+        setSolution('');
+        setExplanationSteps([]);
+        setStepsImages([]);
 
-        apiClient.post('/task/create-new', formData)
+        apiClient.post('/task/create-new', formData);
+    };
+
+    const handleAddStep = () => {
+        setExplanationSteps([
+            ...explanationSteps,
+            { explanation: '', stepNumber: explanationSteps.length + 1, imageName: null }
+        ]);
+    };
+
+    const handleStepChange = (index, value) => {
+        const updatedSteps = [...explanationSteps];
+        updatedSteps[index].explanation = value;
+        setExplanationSteps(updatedSteps);
+    };
+
+    const handleStepImageUpload = (index, file) => {
+        const updatedSteps = [...explanationSteps];
+        updatedSteps[index].imageName = file.name;
+        setExplanationSteps(updatedSteps);
+
+        const updatedStepsImages = [...stepsImages, file];
+        setStepsImages(updatedStepsImages);
     };
 
     return (
@@ -159,6 +196,32 @@ function TaskForm() {
                 onChange={(e) => setTaskText2(e.target.value)}
             />
 
+            {/* Explanation Steps */}
+            {explanationSteps.map((step, index) => (
+                <React.Fragment key={index}>
+                    <TextField
+                        key={index}
+                        label={`Explanation Step ${index + 1}`}
+                        variant="outlined"
+                        fullWidth
+                        value={step.explanation}
+                        onChange={(e) => handleStepChange(index, e.target.value)}
+                    />
+                    <FileUpload
+                        onUpload={(e) => handleStepImageUpload(index, e.target.files[0])}
+                        fileName={image ? image.name : ''}
+                    />
+                </React.Fragment>
+            ))}
+            <Button
+                variant="contained"
+                color="primary"
+                onClick={handleAddStep}
+                sx={{ mt: 2 }}
+            >
+                Add Step
+            </Button>
+
             {/* Solution */}
             <TextField
                 label="Solution"
@@ -166,7 +229,6 @@ function TaskForm() {
                 fullWidth
                 multiline
                 rows={1}
-                required={true}
                 value={solution}
                 onChange={(e) => setSolution(e.target.value)}
             />

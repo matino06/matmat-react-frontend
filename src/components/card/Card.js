@@ -36,49 +36,74 @@ const ExpandMore = styled((props) => {
 }));
 
 export default function TaskReviewCard() {
-  const [expanded, setExpanded] = useState(false);
+  const [expanded, setExpanded] = useState(true);
+  const [blur, setBlur] = useState(true);
   const [task, setTask] = useState(null);
+  const [explanationSteps, setExplanationSteps] = useState([]);
 
   const handleExpandClick = () => {
+    setBlur(false);
     setExpanded(!expanded);
   };
 
   useEffect(() => {
     const getTask = async () => {
-      const taskResponse = await apiClient.get("/task/get-by-id/1");
+      const taskResponse = await apiClient.get("/task/get-by-id/130");
       setTask(taskResponse.data);
       console.log(taskResponse.data)
+      setExplanationSteps(
+        taskResponse.data.explanationSteps.sort((a, b) => a.stepNumber - b.stepNumber
+        ));
     }
 
     getTask();
   }, [])
+
+  useEffect(() => {
+    if (task) {
+      setExpanded(false)
+    }
+  }, [task]);
 
   if (!task) {
     return <CircularProgress />;
   }
 
   return (
-    <MathJaxContext>
-      <Card sx={{ maxWidth: 550, bgcolor: 'backgroundWhite.main' }}>
+    <MathJaxContext
+      options={{
+        loader: { load: ['[tex]/cancel', '[tex]/tagformat'] },
+        tex: {
+          packages: { '[+]': ['cancel', 'tagformat'] },
+          tagformat: {
+            tag: (n) => `{\\tiny \\text{(${n})}}`, // Ovdje koristimo \\tiny unutar {{}}
+          },
+        },
+      }}
+    >
+      <Card sx={{ maxWidth: 680, bgcolor: 'backgroundWhite.main' }}>
         <CardHeader
           title={task.objective.subfield.field.fieldName}
           subheader={task.objective.objectiveName}
         />
         <CardContent>
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          <Typography variant="body1" sx={{ color: 'text.secondary' }}>
             <MathJax dynamic>
               {task.taskText1}
             </MathJax>
           </Typography>
-          <CardMedia
-            sx={{ py: 2, }}
+          {task.imageName && <CardMedia
+            sx={{
+              py: 2,
+              width: '100%',  // Širina se prilagođava
+              height: 'auto', // Visina se prilagođava proporcionalno
+              objectFit: 'contain' // Održava proporcije slike i prikazuje je u celosti
+            }}
             component="img"
-            height="320"
             image={`http://localhost:8080/api/image/${task.imageName}`}
-            alt="Plot"
             loading='lazy'
-          />
-          <Typography variant="body2" sx={{ color: 'text.secondary' }}>
+          />}
+          <Typography variant="body1" sx={{ color: 'text.secondary' }}>
             <MathJax dynamic>
               {task.taskText2}
             </MathJax>
@@ -95,13 +120,32 @@ export default function TaskReviewCard() {
           </ExpandMore>
         </CardActions>
         <Collapse in={expanded} timeout="auto" unmountOnExit>
-          <CardContent>
-            <MathJax>{`1. Primjećujemo da u \\(x = 2\\pi\\) funkcija poprima vrijednost \\(0\\).`}</MathJax>
-            <Box sx={{ height: '16px' }} />
-            <MathJax>{`2. Postavljamo jednađbu \\( 2sin(B2\\pi) = 0.\\)`}</MathJax>
-            <Box sx={{ height: '16px' }} />
-            <MathJax>{`3. Riješiti jednađbu ili ubaciti u kalkulator.`}</MathJax>
-            <Box sx={{ height: '16px' }} />
+          <CardContent
+            sx={{
+              filter: blur ? 'blur(5px)' : 'none', // Zamuti kad nije proširen
+              transition: 'filter 0.3s ease', // Dodaj smooth transition za promene
+            }}>
+            {task.explanationSteps.map((step, index) => (
+              <React.Fragment key={index}>
+                {task.objective.objectiveId != 9 && <Typography variant='subtitle1' sx={{ fontWeight: 'bold' }}>{step.stepNumber}.</Typography>}
+                <MathJax key={task ? task.taskId : ''} dynamic>{` ${step.explanation}`}</MathJax>
+                {step.imageName &&
+                  <CardMedia
+                    sx={{
+                      py: 2,
+                      width: step.imageName.startsWith('triangle') ? '40%' : '100%',  // Širina se prilagođava
+                      height: 'auto', // Visina se prilagođava proporcionalno
+                      objectFit: 'contain', // Održava proporcije slike i prikazuje je u celosti
+                      mx: 'auto'
+                    }}
+                    component="img"
+                    image={`http://localhost:8080/api/image/${step.imageName}`}
+                    loading='lazy'
+                  />
+                }
+                <Box sx={{ height: '16px' }} />
+              </React.Fragment>
+            ))}
             <MathJax>{task.solution}</MathJax>
             <TaskDifficultySelector />
           </CardContent>

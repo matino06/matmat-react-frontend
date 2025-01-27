@@ -24,7 +24,7 @@ const theme = createTheme({
     },
     typography: {
         fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
-        fontSize: 16,
+        fontSize: 14,
         h1: {
             fontSize: '3rem',
         },
@@ -38,7 +38,7 @@ const theme = createTheme({
             fontSize: '1.7rem',
         },
         body1: {
-            fontSize: '1.5rem',
+            fontSize: '1.3rem',
         },
     },
 });
