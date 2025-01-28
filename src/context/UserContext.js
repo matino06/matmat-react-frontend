@@ -20,6 +20,7 @@ export const UserProvider = ({ children }) => {
     useEffect(() => {
         const unlisten = onAuthStateChanged(auth, (user) => {
             if (user) {
+                console.log(user.getIdToken());
                 setUser(user);
             } else {
                 setUser(null);

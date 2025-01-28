@@ -64,11 +64,17 @@ function SelectTaskForm() {
         })
             .then((response) => {
                 setCreatedTasks(response.data);
-                console.log(response.data);
+
+                const sortedTask = {
+                    ...response.data[0],
+                    explanationSteps: [...response.data[0].explanationSteps].sort((a, b) => a.stepNumber - b.stepNumber)
+                };
+                setTask(sortedTask);
             })
             .catch((error) => {
                 console.error('There was an error fetching tasks!', error);
             });
+
 
     }, [learningObjective]);
 
@@ -134,7 +140,7 @@ function SelectTaskForm() {
                         options={learningObjectives}
                         required={true}
                         value={learningObjective}
-                        onChange={(e) => setLearningObjective(e.target.value)}
+                        onChange={(e) => { setLearningObjective(e.target.value) }}
                     />
                 )}
 
@@ -146,7 +152,11 @@ function SelectTaskForm() {
                             value={task?.id || ''}
                             onChange={(e) => {
                                 const selectedTask = createdTasks.find(t => t.id === e.target.value);
-                                setTask(selectedTask);
+                                const sortedTask = {
+                                    ...selectedTask,
+                                    explanationSteps: [...selectedTask.explanationSteps].sort((a, b) => a.stepNumber - b.stepNumber)
+                                };
+                                setTask(sortedTask);
                             }}
                             label="Select Task"
                         >

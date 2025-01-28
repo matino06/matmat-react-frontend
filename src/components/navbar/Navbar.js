@@ -15,7 +15,7 @@ const Navbar = () => {
                     <Box sx={{ display: 'flex', gap: 2, flexGrow: 1 }}>
                         <Button component={Link} to="/" color="inherit">Vježbaj</Button>
                         <Button component={Link} to="/" color="inherit">Kako funkcionira</Button>
-                        <Button component={Link} to="/" color="inherit">Opcije</Button>
+                        <Button component={Link} to="/progres" color="inherit">Progres</Button>
                         {(user && user.email == "matino0546@gmail.com") ? (
                             <Button component={Link}
                                 to="/upravljanje-zadatcima"

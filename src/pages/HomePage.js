@@ -12,9 +12,9 @@ function HomePage() {
         if (!user) return;
 
         const getTask = async () => {
-            const taskResponse = await apiClient.get("/task/get-by-id/130");
-            setTask(taskResponse.data);
+            const taskResponse = await apiClient.get("/task/get-by-id/59");
             taskResponse.data.explanationSteps.sort((a, b) => a.stepNumber - b.stepNumber);
+            setTask(taskResponse.data);
         }
 
         getTask();
