@@ -3,7 +3,7 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth, googleProvider } from '../config/firebase-config';
 import { signInWithPopup, signOut } from 'firebase/auth';
-import apiClient from './apiClient';
+import apiClient, { setAuthToken } from './apiClient';
 
 const UserContext = createContext(null);
 
@@ -18,10 +18,12 @@ export const UserProvider = ({ children }) => {
     const [popUp, setPopUp] = useState(false);
 
     useEffect(() => {
-        const unlisten = onAuthStateChanged(auth, (user) => {
+        const unlisten = onAuthStateChanged(auth, async (user) => {
             if (user) {
-                console.log(user.getIdToken());
                 setUser(user);
+
+                const authToken = await user.getIdToken();
+                setAuthToken(authToken)
             } else {
                 setUser(null);
             }
@@ -43,14 +45,11 @@ export const UserProvider = ({ children }) => {
 
                 // Check that Account already exists
                 const accountExistsResponse = await apiClient
-                    .get(`/account/exists?email=${user.email}`);
+                    .get(`/account/exists`);
 
                 // If Account does not exist create it
                 if (accountExistsResponse.data == "Account does not exist") {
-                    await apiClient.post("/account/create", {
-                        email: user.email,
-                        name: user.displayName,
-                    });
+                    await apiClient.post("/account/create");
                 }
             }
         } catch (error) {
