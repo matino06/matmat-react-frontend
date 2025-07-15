@@ -11,11 +11,11 @@ const Footer = () => {
             }}
         >
             <Typography variant="body2">
-                EduSprint © 2024. All rights reserved.
+                MATMAT © 2024. All rights reserved.
             </Typography>
-            <Typography variant="body2">
+            {/* <Typography variant="body2">
                 <Link href="mailto:support@edusprint.com" sx={{ color: 'white' }}>support@edusprint.com</Link>
-            </Typography>
+            </Typography> */}
         </Box>
     );
 };

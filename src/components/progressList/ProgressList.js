@@ -51,6 +51,7 @@ function ProgressList({ objectives }) {
                 <Box key={sub.subfieldName}>
                     {/* Subfield naslov */}
                     <Typography
+                        key={sub.subfieldId}
                         variant="h6"
                         sx={{
                             color: 'primary.main',
@@ -64,9 +65,9 @@ function ProgressList({ objectives }) {
                     </Typography>
 
                     {/* Lista objektiva za ovaj subfield */}
-                    {sub.objectives.map(obj => (
+                    {sub.objectives.map((obj, index) => (
                         <Box
-                            key={obj.objectiveId}
+                            key={index}
                             sx={{
                                 display: 'flex',
                                 alignItems: 'center',
@@ -75,9 +76,9 @@ function ProgressList({ objectives }) {
                             }}
                         >
                             {obj.unlocked ? (
-                                <LockOpenIcon sx={{ color: 'primary.main' }} />
+                                <LockOpenIcon key={index} sx={{ color: 'primary.main' }} />
                             ) : (
-                                <LockIcon sx={{ color: 'secondary.main' }} />
+                                <LockIcon key={index} sx={{ color: 'secondary.main' }} />
                             )}
                             <Typography
                                 variant="body1"

@@ -1,16 +1,30 @@
 import axios from 'axios';
+import { auth } from '../config/firebase-config';
 
 const apiClient = axios.create({
-    baseURL: 'http://localhost:8080/api',
+    baseURL: process.env.REACT_APP_API_BASE_URL,
 });
 
-// Funkcija for seting Auth tokena in header
-export const setAuthToken = (token) => {
-    if (token) {
-        apiClient.defaults.headers.common['Authorization'] = `Bearer ${token}`;
-    } else {
-        delete apiClient.defaults.headers.common['Authorization'];
-    }
+let getTurnstileToken = () => null;
+
+export const setTurnstileTokenGetter = (fn) => {
+    getTurnstileToken = fn;
 };
+
+apiClient.interceptors.request.use(async (config) => {
+    const user = auth.currentUser;
+
+    if (user) {
+        const token = await user.getIdToken();
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+
+    if (config.method !== 'get') {
+        const cfToken = getTurnstileToken();
+        config.headers["CF-Turnstile-Token"] = cfToken;
+    }
+
+    return config;
+});
 
 export default apiClient;

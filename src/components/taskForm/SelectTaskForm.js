@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Card, Box, Typography, MenuItem, Select, FormControl, InputLabel } from '@mui/material';
+import { Card, Container, Typography, MenuItem, Select, FormControl, InputLabel } from '@mui/material';
 import Dropdown from './Dropdown';
 import apiClient from '../../context/apiClient';
 import TaskReviewCard from '../card/Card';
@@ -79,28 +79,20 @@ function SelectTaskForm() {
     }, [learningObjective]);
 
     return (
-        <Box
+        <Container
             sx={{
                 width: 1000,
                 mx: 'auto',
-                mt: 4,
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                alignContent: 'center',
-                gap: 4 // Dodaje razmak između komponenti
-            }}
-        >
+            }}>
+
             <Card
                 component="form"
                 sx={{
                     display: 'flex',
                     flexDirection: 'column',
                     bgcolor: 'backgroundWhite.main',
-                    gap: 2,
                     p: 2,
-                    width: 1000,
-                    mx: 'auto',
+                    gap: 2,
                     mt: 4
                 }}
             >
@@ -168,12 +160,13 @@ function SelectTaskForm() {
                         </Select>
                     </FormControl>
                 )}
-            </Card>
+
+            </Card >
             {/* Task */}
             {task && (
                 <TaskReviewCard task={task} />
             )}
-        </Box>
+        </Container>
     );
 }
 

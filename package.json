@@ -2,6 +2,7 @@
   "name": "edu-sprint",
   "version": "0.1.0",
   "private": true,
+  "proxy": "http://matmat-env.eba-mjxsfm3b.eu-north-1.elasticbeanstalk.com",
   "dependencies": {
     "@emotion/react": "^11.13.5",
     "@emotion/styled": "^11.13.5",
@@ -17,6 +18,7 @@
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.0.2",
     "react-scripts": "5.0.1",
+    "react-turnstile": "^1.1.4",
     "web-vitals": "^2.1.0"
   },
   "scripts": {

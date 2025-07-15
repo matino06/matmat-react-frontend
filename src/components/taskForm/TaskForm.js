@@ -56,7 +56,7 @@ function TaskForm() {
 
     }, [subfieldOfStudy]);
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
 
         if (!learningObjective) {
@@ -87,7 +87,9 @@ function TaskForm() {
         setExplanationSteps([]);
         setStepsImages([]);
 
-        apiClient.post('/task/create-new', formData);
+        const response = await apiClient.post('/task/create-new', formData);
+
+        console.log(response.data);
     };
 
     const handleAddStep = () => {

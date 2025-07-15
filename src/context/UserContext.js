@@ -3,7 +3,8 @@ import React, { createContext, useState, useContext, useEffect } from 'react';
 import { onAuthStateChanged } from 'firebase/auth';
 import { auth, googleProvider } from '../config/firebase-config';
 import { signInWithPopup, signOut } from 'firebase/auth';
-import apiClient, { setAuthToken } from './apiClient';
+import apiClient from './apiClient';
+import { useTurnstileToken } from "../context/TurnstileContext";
 
 const UserContext = createContext(null);
 
@@ -13,17 +14,21 @@ export const useUser = () => {
 
 export const UserProvider = ({ children }) => {
     const [user, setUser] = useState(null);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [popUp, setPopUp] = useState(false);
+    const { token, setToken, isTurnstileOpen, setTurnstileOpen, firstLoad } = useTurnstileToken();
+
+    useEffect(() => {
+        if (!firstLoad) {
+            setLoading(false);
+        }
+    }, [firstLoad]);
 
     useEffect(() => {
         const unlisten = onAuthStateChanged(auth, async (user) => {
             if (user) {
                 setUser(user);
-
-                const authToken = await user.getIdToken();
-                setAuthToken(authToken)
             } else {
                 setUser(null);
             }
@@ -35,13 +40,18 @@ export const UserProvider = ({ children }) => {
     // Function to handle Google login
     const handleGoogleLogin = async () => {
         try {
+            if (!token) {
+                setTurnstileOpen(true);
+                return;
+            }
+
             if (user) {
                 await signOut(auth);
+                setUser(null);
             } else {
                 setLoading(true);
 
-                const result = await signInWithPopup(auth, googleProvider);
-                const user = result.user;
+                await signInWithPopup(auth, googleProvider);
 
                 // Check that Account already exists
                 const accountExistsResponse = await apiClient
@@ -54,6 +64,10 @@ export const UserProvider = ({ children }) => {
             }
         } catch (error) {
             const action = user ? 'odjave' : 'prijave';
+
+            await signOut(auth);
+            setUser(null);
+
             setError(`Dogodila se greška tijekom ${action}. Molimo pokušajte ponovno.`);
             setPopUp(true);
         } finally {
@@ -61,7 +75,6 @@ export const UserProvider = ({ children }) => {
         }
     };
 
-    // Close the Error popUp
     const handleClose = (event, reason) => {
         if (reason === 'clickaway') return;
         setPopUp(false);
