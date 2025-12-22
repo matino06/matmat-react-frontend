@@ -1,70 +1,109 @@
-# Getting Started with Create React App
+# MatMat – React Frontend (Legacy)
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This repository contains an **earlier React-based frontend implementation** of **MatMat**, an interactive learning platform designed to help Croatian high school students prepare for the **State Matura Mathematics Exam**.
 
-## Available Scripts
+This version predates the current SvelteKit frontend and was primarily used to validate core ideas, backend integration, and learning workflows.
 
-In the project directory, you can run:
+---
 
-### `yarn start`
+## 📌 Project Context
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+MatMat is built around the idea of _learning with understanding_, not memorization.  
+This React frontend focuses on:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+- Solving math tasks with detailed explanations
+- Tracking user progress through chapter unlocking
+- Providing an internal interface for **task creation and management**
 
-### `yarn test`
+The backend used by this frontend is **the same backend** used by the current production version.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `yarn build`
+## 🚀 Key Features
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### ✏️ Math Tasks with Step-by-Step Explanations
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Display of math problems fetched from the backend
+- Detailed step-by-step solutions explaining reasoning
+- Optional images attached to tasks and solution steps
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+![Task](public/Task.png)
 
-### `yarn eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### 📊 Progress Tracking
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- Dedicated progress page
+- Displays which lessons / chapters are:
+  - ✅ Unlocked
+  - 🔒 Locked
+- Unlocking logic is fully handled by the backend
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+> Unlike the newer frontend, this version does **not** display a percentage-based progress indicator.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+![Progress](public/progress.png)
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 🧩 Task Creation Interface (Admin / Internal Tool)
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+This frontend includes a **task creation page**, used to populate the platform with content:
 
-### Code Splitting
+- Input task question
+- Define the correct answer
+- Add step-by-step solution explanations
+- Attach images when needed
+- Submit task data via a POST request to the backend
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+The backend then stores and processes the task for future student use.
 
-### Analyzing the Bundle Size
+![Creation](public/task_creation_page.png)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+### 🔗 Backend Integration
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- Communicates with the MatMat backend via REST API
+- Uses the same data models and endpoints as the current frontend
+- Backend handles:
+  - Spaced repetition logic
+  - Progress calculation
+  - Task scheduling and persistence
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 🛠️ Tech Stack
 
-### Deployment
+- **Framework:** React
+- **Language:** JavaScript
+- **State Management:** React Hooks
+- **API Communication:** REST
+- **Authentication:** Firebase (via backend)
+- **Backend:** Spring Boot (shared with current frontend)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+---
 
-### `yarn build` fails to minify
+## 🧪 Project Status
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This frontend is **no longer actively developed** and has been superseded by the SvelteKit-based frontend.
+
+It remains valuable as:
+
+- A proof-of-concept
+- An internal content creation tool
+- A demonstration of early architectural decisions
+- Part of the overall evolution of the MatMat platform
+
+---
+
+## 🔗 Related Repositories
+
+- **Current Frontend (SvelteKit):** https://github.com/matino06/matmat-frontend
+- **Backend:** https://github.com/matino06/matmat-backend
+- **Live Website:** https://matmat.online
+
+---
+
+## 🧠 Notes
+
+This repository represents an important step in the development of MatMat and demonstrates the iterative improvement of both frontend architecture and user experience over time.
